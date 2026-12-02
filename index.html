@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Gran Palomar Café</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálido, de finca, orgulloso del origen; habla como la cooperativa.
+   IDEA: la página se comporta como la bolsa Manajaracu y el brochure: tierra oscura, verde de cafetal, papel crema.
+   PICTURE: las montañas del Parque Nacional del Café a pantalla completa con la bolsa real delante.
+   COLOUR and TYPE: café #2a1210 dominante, verde hoja #8cc63f de acento, crema #efece2; Merriweather + Montserrat como el brochure.
+   LAYOUT: tienda arriba, luego origen, proceso, cafeterías, suscripción, contacto; carrito lateral con Yape, Plin y tarjeta. */
+:root{color-scheme:light dark;
+--bg:light-dark(#efece2,#1a0d0b);--card:light-dark(#fbfaf5,#26150f);--ink:light-dark(#2a1210,#f1ebe0);--soft:light-dark(#5f4a42,#c7b8a8);
+--brown:#2a1210;--green:#8cc63f;--green-d:light-dark(#4f7d16,#a6d867);--line:light-dark(#d9d3c3,#3a2620)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:Merriweather,Georgia,serif;line-height:1.1;margin:0 0 .5em;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--soft);max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:0;font:600 15px Montserrat,sans-serif;cursor:pointer;text-decoration:none;background:var(--green);color:#1c0c0a}
+.btn:hover{filter:brightness(1.07)}.btn.ghost{background:transparent;border:2px solid currentColor;color:inherit}
+.btn:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.proto{background:var(--green);color:#1c0c0a;text-align:center;font-size:13px;font-weight:600;padding:6px 12px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--brown);color:#f1ebe0}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:8px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 18px Merriweather,serif;white-space:nowrap}
+.brand img{width:44px;height:44px}
+.links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap;font-weight:500;font-size:15px}
+.links a{text-decoration:none;padding:10px 2px}.links a:hover{color:var(--green)}
+.cartbtn{position:relative;background:transparent;border:2px solid var(--green);color:#f1ebe0;border-radius:999px;min-height:44px;padding:0 16px;font:600 15px Montserrat,sans-serif;cursor:pointer;white-space:nowrap}
+.cartbtn b{background:var(--green);color:#1c0c0a;border-radius:999px;padding:1px 8px;margin-left:6px}
+/* hero */
+.hero{position:relative;color:#fff;background:#2a1210 url(img/montanas.jpg) center/cover;min-height:min(78vh,640px);display:grid;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,10,8,.88) 0%,rgba(28,10,8,.55) 55%,rgba(28,10,8,.15) 100%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:center;width:100%}
+.hero h1{font-size:clamp(36px,5.4vw,60px);margin-bottom:.35em}
+.hero p{font-size:18px;max-width:46ch;color:#efe6d8}
+.hero .tag{color:var(--green);font-weight:700;margin-bottom:10px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.bag{justify-self:center;width:min(300px,100%);border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.5);transform:rotate(3deg);animation:rise .9s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(30px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.bag{animation:none}html{scroll-behavior:auto}}
+/* facts */
+.facts{background:var(--brown);color:#f1ebe0}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:28px max(5vw,16px)}
+.facts b{display:block;font:900 22px Merriweather,serif;color:var(--green)}
+.facts span{font-size:14px;color:#d8ccbb}
+/* shop */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;margin-top:32px}
+.prod{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.prod .ph{aspect-ratio:4/3;background:#3a2620}
+.prod .ph img{width:100%;height:100%;object-fit:cover}
+.prod .bd{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.prod .meta{font-size:14px;color:var(--soft)}
+.notes{display:flex;gap:6px;flex-wrap:wrap}.notes span{font-size:13px;background:light-dark(#e6f2d4,#2f3b1c);color:var(--green-d);padding:3px 10px;border-radius:999px;font-weight:600}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prod .row{grid-template-columns:1fr}
+label{font-size:13px;font-weight:600;color:var(--soft)}
+select,input,textarea{width:100%;min-height:44px;font:16px Montserrat,sans-serif;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.price{font:900 24px Merriweather,serif;white-space:nowrap}
+.buy{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:6px}
+.note{font-size:13px;color:var(--soft);margin-top:16px}
+/* origin */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mosaic img{border-radius:18px;width:100%;height:100%;object-fit:cover;aspect-ratio:1}
+.mosaic img:first-child{grid-row:span 2;aspect-ratio:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;background:var(--card)}
+/* process */
+.green{background:var(--green);color:#1c0c0a}
+.green .lead{color:#2e3a14}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:32px}
+.step img{border-radius:16px;aspect-ratio:4/5;object-fit:cover;width:100%;margin-bottom:12px}
+.step p{font-size:15px;margin:0}
+/* b2b */
+.dark{background:var(--brown);color:#f1ebe0}.dark .lead{color:#d8ccbb}
+.tiers{width:100%;border-collapse:collapse;margin:22px 0}
+.tiers th,.tiers td{text-align:left;padding:12px 10px;border-bottom:1px solid #4a3029}
+.tiers td.n{white-space:nowrap}
+.dark form{background:#3a2620;border-radius:20px;padding:24px;display:grid;gap:12px}
+.dark input,.dark select,.dark textarea{background:#2a1210;color:#f1ebe0;border-color:#5a3e35}
+.dark label{color:#d8ccbb}
+.ok{background:var(--green);color:#1c0c0a;border-radius:12px;padding:12px 14px;font-weight:600}
+/* subs */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.plan.hot{border:3px solid var(--green)}
+.plan ul{padding-left:18px;margin:12px 0 18px;font-size:15px}
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:20px}
+.contact div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;font-size:15px;overflow-wrap:anywhere}
+.contact b{display:block;margin-bottom:4px}
+footer{background:#140806;color:#cbbfae;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer img{width:56px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:15;background:#25d366;color:#0b2e17;border-radius:999px;padding:12px 18px;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+/* cart */
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--bg);z-index:31;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.open .shade{opacity:1;pointer-events:auto}.open .drawer{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--brown);color:#f1ebe0}
+.drawer header button{background:none;border:0;color:inherit;font-size:28px;cursor:pointer;width:44px;height:44px}
+.items{flex:1;overflow:auto;padding:16px 20px}
+.it{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.it small{color:var(--soft);display:block}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.sum{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.sum .l{display:flex;justify-content:space-between}
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pay label{border:2px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;color:var(--ink);font-size:14px}
+.pay input{position:absolute;opacity:0;width:1px;height:1px}
+.pay label:has(input:checked){border-color:var(--green);background:light-dark(#e6f2d4,#2f3b1c)}
+.empty{color:var(--soft);text-align:center;padding:40px 0}
+@media(max-width:900px){.links{display:none}.cartbtn{margin-left:auto}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.contact{grid-template-columns:repeat(2,minmax(0,1fr))}.plans{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.hero .wrap,.split{grid-template-columns:minmax(0,1fr)}.bag{width:200px}.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hero{min-height:0}.hero .wrap{padding-block:48px}.steps,.contact{grid-template-columns:minmax(0,1fr)}.brand span{display:none}.tiers{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="proto">Pedidos por WhatsApp · Pago con Yape, Plin o transferencia · Envíos a todo el Perú</div>
+<nav><div class="wrap">
+  <a class="brand" href="#inicio"><img src="img/logo-white.png" alt="Logo El Gran Palomar"><span>El Gran Palomar</span></a>
+  <div class="links"><a href="#tienda">Tienda</a><a href="#origen">Origen</a><a href="#proceso">Proceso</a><a href="#suscripcion">Suscripción</a><a href="#cafeterias">Cafeterías</a><a href="#contacto">Contacto</a></div>
+  <button class="cartbtn" id="cartOpen" aria-label="Abrir carrito">Carrito<b id="count">0</b></button>
+</div></nav>
+
+<header class="hero band" id="inicio"><div class="wrap">
+  <div>
+    <div class="tag">Parque Nacional del Café · Chanchamayo, Junín</div>
+    <h1>Para los que duermen poco y sueñan en grande</h1>
+    <p>Café de especialidad cultivado entre 1,500 y 1,800 msnm con manejo agroforestal y regenerativo, tostado por la misma cooperativa que lo cosecha.</p>
+    <div class="ctas"><a class="btn" href="#tienda">Comprar café</a><a class="btn ghost" href="#cafeterias">Soy cafetería</a></div>
+  </div>
+  <img class="bag" src="img/bolsa.jpg" alt="Bolsa de café Manajaracu 250 g de El Gran Palomar">
+</div></header>
+
+<section class="facts"><div class="wrap">
+  <div><b>1,500–1,800 msnm</b><span>Altitud de nuestras fincas</span></div>
+  <div><b>Marzo–Setiembre</b><span>Época de cosecha</span></div>
+  <div><b>42 socios</b><span>24 productores y 18 productoras</span></div>
+  <div><b>Desde 2017</b><span>16 anexos en la cuenca del Palomar</span></div>
+</div></section>
+
+<section class="band" id="tienda"><div class="wrap">
+  <h2>Nuestros cafés</h2>
+  <p class="lead">Tostamos por lotes pequeños y despachamos a todo el Perú. Elige el tamaño y la molienda según cómo lo preparas.</p>
+  <div class="grid" id="grid"></div>
+  <p class="note">Envío gratis desde S/ 150. Tarifa plana de S/ 15 a Lima, Arequipa y el resto del país.</p>
+</div></section>
+
+<section class="band" id="origen" style="background:var(--card)"><div class="wrap split">
+  <div>
+    <h2>Nacido en el Parque Nacional del Café</h2>
+    <p class="lead">El Gran Palomar fue fundada en 2017 por productores de frutos especiales asentados en los 16 anexos de la cuenca del Palomar, distrito de San Luis de Shuaro. Cultivamos bajo sombra, cuidando el suelo y la vida de la montaña.</p>
+    <div class="chips"><span>Caturra</span><span>Geisha</span><span>Bourbon</span><span>Típica</span><span>Catuaí</span><span>Catimores</span></div>
+    <p><b>En taza:</b> aroma frutal, acidez media, notas cítricas y florales, chocolate, miel y melaza; cuerpo medio y final seco.</p>
+    <p><b>Nuestra misión:</b> producir cafés de especialidad con prácticas regenerativas y agroforestales, con trazabilidad rigurosa en cada lote.</p>
+  </div>
+  <div class="mosaic">
+    <img src="img/cafetal.jpg" alt="Cafetal bajo sombra en las montañas del Parque Nacional del Café">
+    <img src="img/socios.jpg" alt="Socios de la cooperativa El Gran Palomar en la finca">
+    <img src="img/productor.jpg" alt="Productor seleccionando cerezas de café">
+  </div>
+</div></section>
+
+<section class="band green" id="proceso"><div class="wrap">
+  <h2>De la cereza a tu taza</h2>
+  <p class="lead">Cada paso lo hacemos nosotros, por eso podemos decirte de qué finca viene y cuándo se tostó tu café.</p>
+  <div class="steps">
+    <div class="step"><img src="img/cosecha.jpg" alt="Cerezas de café recién cosechadas"><h3>1. Cosecha selectiva</h3><p>Recogemos a mano solo cerezas maduras, de marzo a setiembre.</p></div>
+    <div class="step"><img src="img/natural.jpg" alt="Café natural secándose en camas africanas"><h3>2. Proceso natural</h3><p>Secado lento con la fruta en camas elevadas bajo techo solar.</p></div>
+    <div class="step"><img src="img/lavado.jpg" alt="Café lavado secándose en pergamino"><h3>3. Proceso lavado</h3><p>Fermentado, lavado y secado en pergamino para una taza limpia.</p></div>
+    <div class="step"><img src="img/bolsa-grano.jpg" alt="Café tostado en grano y bolsa Manajaracu"><h3>4. Tostado y envío</h3><p>Tostamos en Chanchamayo y despachamos con la fecha de tueste en la bolsa.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="suscripcion"><div class="wrap">
+  <h2>Suscríbete y nunca te quedes sin café</h2>
+  <p class="lead">Recibe café recién tostado cada 2 o 4 semanas. Pausa o cancela cuando quieras.</p>
+  <div class="plans">
+    <div class="plan"><h3>Mensual</h3><div class="price">S/ 63<small style="font:500 14px Montserrat"> / mes</small></div><ul><li>2 bolsas de 250 g cada 4 semanas</li><li>5% de descuento</li><li>Envío incluido</li></ul><button class="btn ghost" data-sub="Suscripción mensual|63">Elegir</button></div>
+    <div class="plan hot"><h3>Quincenal</h3><div class="price">S/ 120<small style="font:500 14px Montserrat"> / mes</small></div><ul><li>2 bolsas de 250 g cada 2 semanas</li><li>10% de descuento</li><li>Envío incluido y acceso a microlotes</li></ul><button class="btn" data-sub="Suscripción quincenal|120">Elegir</button></div>
+    <div class="plan"><h3>Oficina</h3><div class="price">S/ 210<small style="font:500 14px Montserrat"> / mes</small></div><ul><li>2 kg de café en grano al mes</li><li>Molienda a pedido</li><li>Factura electrónica</li></ul><button class="btn ghost" data-sub="Plan oficina|210">Elegir</button></div>
+  </div>
+</div></section>
+
+<section class="band dark" id="cafeterias"><div class="wrap split">
+  <div>
+    <h2>Café de origen para tu cafetería</h2>
+    <p class="lead">Ya abastecemos cafeterías en Lima y Arequipa. Trabajamos contigo el perfil de tueste y te damos la historia de cada lote para tu barra.</p>
+    <table class="tiers">
+      <thead><tr><th>Volumen mensual</th><th>Precio por kg</th><th>Incluye</th></tr></thead>
+      <tbody>
+        <tr><td>5–9 kg</td><td class="n">S/ 85–95</td><td>Muestra gratis y ficha técnica</td></tr>
+        <tr><td>10–24 kg</td><td class="n">S/ 78–88</td><td>Envío incluido a Lima y Arequipa</td></tr>
+        <tr><td>25 kg o más</td><td class="n">S/ 70–80</td><td>Tueste a medida y capacitación</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14px;color:#d8ccbb">También vendemos café pergamino seco, oro verde, microlotes y volúmenes por contenedor.</p>
+  </div>
+  <form id="b2b">
+    <h3>Pide tu muestra gratis</h3>
+    <div><label for="bn">Nombre de la cafetería</label><input id="bn" required></div>
+    <div class="row"><div><label for="bc">Ciudad</label><select id="bc"><option>Lima</option><option>Arequipa</option><option>Cusco</option><option>Trujillo</option><option>Otra</option></select></div>
+    <div><label for="bv">Consumo al mes</label><select id="bv"><option>5–9 kg</option><option>10–24 kg</option><option>25 kg o más</option></select></div></div>
+    <div><label for="bw">WhatsApp o correo</label><input id="bw" required></div>
+    <div><label for="bm">¿Qué método usas?</label><textarea id="bm" rows="2" placeholder="Espresso, filtrados, cold brew..."></textarea></div>
+    <button class="btn" type="submit">Solicitar muestra por WhatsApp</button>
+    <div id="b2bok" hidden class="ok"></div>
+  </form>
+</div></section>
+
+<section class="band" id="contacto"><div class="wrap">
+  <h2>Visítanos o escríbenos</h2>
+  <p class="lead">Distrito de San Luis de Shuaro, provincia de Chanchamayo, Junín. También atendemos en nuestro local en Chanchamayo.</p>
+  <div class="contact">
+    <div><b>WhatsApp</b><a href="https://wa.me/51949027869">+51 949 027 869</a><br>+51 921 972 263</div>
+    <div><b>Correo</b>elgranpalomarjunin@gmail.com</div>
+    <div><b>Instagram</b><a href="https://www.instagram.com/elgranpalomar">@elgranpalomar</a></div>
+    <div><b>Facebook</b><a href="https://www.facebook.com/elgranpalomar">@elgranpalomar</a></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div style="display:flex;gap:14px;align-items:center"><img src="img/logo-white.png" alt=""><div><b style="color:#f1ebe0">Cooperativa Agraria de Frutos Especiales El Gran Palomar</b><br>Café de especialidad con denominación del Parque Nacional del Café</div></div>
+  <div>Envíos y devoluciones · Preguntas frecuentes · Libro de Reclamaciones</div>
+</div></footer>
+
+<a class="wa" href="https://wa.me/51949027869">WhatsApp</a>
+
+<div id="cartUI">
+  <div class="shade" id="shade"></div>
+  <aside class="drawer" aria-label="Carrito">
+    <header><h3 style="margin:0">Tu pedido</h3><button id="cartClose" aria-label="Cerrar">×</button></header>
+    <div class="items" id="items"></div>
+    <div class="sum" id="sum"></div>
+  </aside>
+</div>
+
+<script>
+{
+const P=[
+ {id:'manajaracu',name:'Manajaracu',img:'img/bolsa-grano.jpg',meta:'Blend de altura · Caturra y Catuaí · Lavado',notes:['Chocolate','Miel','Cítrico'],prices:{'250 g':35,'500 g':62,'1 kg':110}},
+ {id:'geisha',name:'Microlote Geisha',img:'img/cerezas-mano.jpg',meta:'Edición limitada · 1,800 msnm · Lavado',notes:['Floral','Jazmín','Frutal'],prices:{'250 g':55,'500 g':100}},
+ {id:'natural',name:'Bourbon Natural',img:'img/secado-rojo.jpg',meta:'Microlote · Secado en cama africana',notes:['Frutos rojos','Melaza','Dulce'],prices:{'250 g':48,'500 g':88,'1 kg':160}},
+ {id:'kit',name:'Kit de degustación',img:'img/finca.jpg',meta:'3 x 100 g · Lavado, natural y Geisha',notes:['Ideal para regalo'],prices:{'3 x 100 g':49}}
+];
+const G=['Grano entero','Espresso','V60 / filtro','Prensa francesa','Moka / italiana'];
+const $=s=>document.querySelector(s);const WA='https://wa.me/51949027869?text=';
+const money=n=>'S/ '+n.toFixed(2);
+let cart=[];try{cart=JSON.parse(localStorage.getItem('egp-cart')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('egp-cart',JSON.stringify(cart))}catch(e){}};
+
+$('#grid').innerHTML=P.map(p=>{const s=Object.keys(p.prices);return `<article class="prod">
+ <div class="ph"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
+ <div class="bd"><h3>${p.name}</h3><div class="meta">${p.meta}</div>
+ <div class="notes">${p.notes.map(n=>`<span>${n}</span>`).join('')}</div>
+ <div class="row"><div><label for="s-${p.id}">Tamaño</label><select id="s-${p.id}" data-p="${p.id}">${s.map(x=>`<option>${x}</option>`).join('')}</select></div>
+ <div><label for="g-${p.id}">Molienda</label><select id="g-${p.id}">${G.map(x=>`<option>${x}</option>`).join('')}</select></div></div>
+ <div class="buy"><span class="price" id="pr-${p.id}">${money(p.prices[s[0]])}</span><button class="btn" data-add="${p.id}">Agregar</button></div></div></article>`}).join('');
+
+document.addEventListener('change',e=>{const id=e.target.dataset.p;if(id){const p=P.find(x=>x.id==id);$('#pr-'+id).textContent=money(p.prices[e.target.value])}});
+
+function add(item){const k=item.key;const f=cart.find(c=>c.key==k);f?f.q++:cart.push({...item,q:1});save();render();openCart(true)}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-add]');
+ if(a){const p=P.find(x=>x.id==a.dataset.add);const s=$('#s-'+p.id).value,g=$('#g-'+p.id).value;add({key:p.id+s+g,name:p.name,img:p.img,det:s+' · '+g,price:p.prices[s]})}
+ const sb=e.target.closest('[data-sub]');
+ if(sb){const [n,pr]=sb.dataset.sub.split('|');add({key:n,name:n,img:'img/bolsa.jpg',det:'Cobro mensual',price:+pr})}
+ const q=e.target.closest('[data-q]');
+ if(q){const c=cart[+q.dataset.i];c.q+=+q.dataset.q;if(c.q<1)cart.splice(+q.dataset.i,1);save();render()}
+ if(e.target.id=='checkout'){const m=document.querySelector('input[name=pay]:checked').value;const sub=cart.reduce((a,c)=>a+c.q*c.price,0),ship=sub>=150?0:15;
+  const t='Hola El Gran Palomar, quiero hacer este pedido:\n'+cart.map(c=>`- ${c.q} x ${c.name} (${c.det}) ${money(c.q*c.price)}`).join('\n')+`\nSubtotal: ${money(sub)}\nEnvío: ${ship?money(ship):'Gratis'}\nTotal: ${money(sub+ship)}\nPago: ${m}\nMi nombre y ciudad: `;
+  location.href=WA+encodeURIComponent(t)}
+});
+function openCart(o){document.body.classList.toggle('open',o)}
+$('#cartOpen').onclick=()=>openCart(true);$('#cartClose').onclick=()=>openCart(false);$('#shade').onclick=()=>openCart(false);
+document.addEventListener('keydown',e=>{if(e.key=='Escape')openCart(false)});
+
+function render(){
+ const n=cart.reduce((a,c)=>a+c.q,0),sub=cart.reduce((a,c)=>a+c.q*c.price,0),ship=sub==0||sub>=150?0:15;
+ $('#count').textContent=n;
+ $('#items').innerHTML=cart.length?cart.map((c,i)=>`<div class="it"><img src="${c.img}" alt=""><div><b>${c.name}</b><small>${c.det}</small><small>${money(c.price)}</small></div>
+  <div class="qty"><button data-q="-1" data-i="${i}" aria-label="Quitar uno">−</button><span>${c.q}</span><button data-q="1" data-i="${i}" aria-label="Agregar uno">+</button></div></div>`).join(''):'<p class="empty">Tu carrito está vacío.</p>';
+ $('#sum').innerHTML=cart.length?`<div class="l"><span>Subtotal</span><b>${money(sub)}</b></div>
+  <div class="l"><span>Envío</span><b>${ship?money(ship):'Gratis'}</b></div>
+  ${ship?`<small style="color:var(--soft)">Te faltan ${money(150-sub)} para envío gratis.</small>`:''}
+  <div class="l" style="font-size:19px"><span>Total</span><b>${money(sub+ship)}</b></div>
+  <div class="pay"><label><input type="radio" name="pay" value="Yape" checked>Yape</label><label><input type="radio" name="pay" value="Plin">Plin</label><label><input type="radio" name="pay" value="Transferencia">Transferencia</label></div>
+  <button class="btn" id="checkout">Pedir por WhatsApp</button><small style="color:var(--soft)">Te confirmamos stock, envío y datos de pago por WhatsApp.</small>`:'';
+}
+render();
+
+$('#b2b').addEventListener('submit',e=>{e.preventDefault();const t=`Hola, quiero una muestra para mi cafetería.\nCafetería: ${$('#bn').value}\nCiudad: ${$('#bc').value}\nConsumo: ${$('#bv').value}\nContacto: ${$('#bw').value}\nMétodo: ${$('#bm').value}`;location.href=WA+encodeURIComponent(t)});
+}
+</script>
+</body>
+</html>
